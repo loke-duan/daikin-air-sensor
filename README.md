@@ -125,11 +125,18 @@ python3.14 -m venv .venv
 .venv/bin/python tools/build.py [device_name] --secrets [].yaml
 ```
 
+生成产物位于
+
+```sh
+devices/.local/build/daikin-[device_name]/build/daikin-*.firmware.*.factory.bin
+devices/.local/build/daikin-[device_name]/build/daikin-*.firmware.*.ota.bin
+```
+
 ### 4. 检查生成的镜像
 
 ```sh
 .venv/bin/python tools/inspect_images.py \
-  --build devices/.local/build/[device_name]/build
+  --build *.bin
 ```
 
 ## 文档与目录
