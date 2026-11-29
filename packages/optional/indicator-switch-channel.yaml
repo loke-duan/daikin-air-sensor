@@ -1,0 +1,40 @@
+# Independent Off/Auto indicator with a complete display name.
+output:
+  - platform: gpio
+    id: ${channel}_indicator_output
+    pin:
+      number: ${pin}
+      inverted: ${inverted}
+switch:
+  - platform: template
+    id: ${channel}_indicator_enabled
+    name: ${label}
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+number:
+  - platform: template
+    id: ${threshold_id}
+    name: ${threshold_name}
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    mode: box
+    min_value: 0
+    max_value: ${maximum}
+    step: ${step}
+    initial_value: ${threshold}
+    unit_of_measurement: ${unit}
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          bool on = false;
+          if (${reset_active}) {
+            on = ${reset_flash};
+          } else if (id(${channel}_indicator_enabled).state) {
+            const float value = id(${source}).state;
+            on = std::isfinite(value) && value > id(${threshold_id}).state;
+          }
+          if (on) id(${channel}_indicator_output).turn_on();
+          else id(${channel}_indicator_output).turn_off();

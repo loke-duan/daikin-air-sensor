@@ -1,0 +1,8 @@
+# Owner verified GPIO34: HIGH released, LOW pressed; no internal pull enabled.
+packages:
+  provisioning: !include provisioning.yaml
+  reset_button: !include
+    file: reset-button.yaml
+    vars:
+      reset_button_pin: GPIO34
+      reset_button_id: physical_button_gpio34_level

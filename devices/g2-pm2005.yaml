@@ -1,0 +1,6 @@
+# Same G2 hardware and behavior; only the PM module differs.
+substitutions:
+  device_name: daikin-g2-pm2005
+  pm_type: PM2005
+packages:
+  g2: !include ../packages/g2.yaml

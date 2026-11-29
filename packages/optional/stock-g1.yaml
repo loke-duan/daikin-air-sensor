@@ -1,0 +1,17 @@
+substitutions:
+  stock_model: G1
+  stock_temperature_source: id(temperature).get_raw_state()
+packages:
+  corrections: !include stock-corrections.yaml
+sensor:
+  # Same existing calibrated/median voltage frontend. This is a grade, not ppm.
+  - platform: template
+    name: VOC Level
+    id: voc_stock_level
+    icon: mdi:air-filter
+    accuracy_decimals: 0
+    update_interval: 3s
+    lambda: |-
+      static daikin_air_core::stock::VocLevel level;
+      return level.update(id(air_quality_voltage).state,
+        id(temperature).state, id(humidity).state, millis());

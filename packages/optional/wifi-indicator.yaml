@@ -1,0 +1,14 @@
+# Active-HIGH Wi-Fi lamp: disconnected blink, connected off, reset feedback override.
+output:
+  - platform: gpio
+    id: wifi_indicator_output
+    pin: ${wifi_indicator_pin}
+interval:
+  - interval: 50ms
+    then:
+      - lambda: |-
+          const bool on = id(wifi_reset_control).active()
+              ? id(wifi_reset_control).flash_on()
+              : !wifi::global_wifi_component->is_connected() && millis() % 1000u < 500u;
+          if (on) id(wifi_indicator_output).turn_on();
+          else id(wifi_indicator_output).turn_off();

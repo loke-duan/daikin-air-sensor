@@ -1,0 +1,53 @@
+uart:
+  - id: co2_uart
+    rx_pin: GPIO16
+    tx_pin: GPIO17
+    baud_rate: 9600
+
+i2c:
+  - id: pm_bus
+    sda: GPIO23
+    scl: GPIO22
+    frequency: 100kHz
+    scan: false
+  - id: climate_bus
+    sda: GPIO19
+    scl: GPIO21
+    frequency: 100kHz
+    scan: false
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [daikin_sgp30]
+
+time:
+  - platform: homeassistant
+    id: g2_baseline_clock
+    timezone: Asia/Shanghai
+
+sensor:
+  - platform: daikin_sgp30
+    id: sgp30_sgp30component_id
+    i2c_id: climate_bus
+    address: 0x58
+    update_interval: 1s
+    time_id: g2_baseline_clock
+    temperature_source: temperature
+    humidity_source: humidity
+    baseline_status:
+      name: TVOC Baseline Status
+    baseline_ready:
+      name: TVOC Baseline Ready
+    baseline_age:
+      name: TVOC Baseline Age
+    tvoc:
+      name: TVOC
+      id: tvoc
+      filters:
+        # The driver excludes 20s startup output, including after restoration.
+        - timeout: 5s
+        - throttle_with_priority:
+            timeout: 15s
+            value: nan

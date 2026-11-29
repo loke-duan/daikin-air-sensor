@@ -1,0 +1,61 @@
+# G2 mapping verified by owner; standalone variants have no reset controller.
+substitutions:
+  g2_voc_indicator_label: TVOC Indicator
+  g2_voc_threshold_name: VOC
+  g2_voc_indicator_source: tvoc
+  g2_voc_indicator_unit: ppb
+  g2_voc_indicator_threshold_id: voc_indicator_threshold
+  g2_voc_indicator_threshold: '300'
+  g2_voc_indicator_maximum: '65535'
+  g2_voc_indicator_step: '1'
+  g2_reset_active: "false"
+  g2_reset_flash: "false"
+packages:
+  co2_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: co2
+      threshold_name: CO2
+      threshold_id: co2_indicator_threshold
+      label: CO2 Indicator
+      reset_active: ${g2_reset_active}
+      reset_flash: ${g2_reset_flash}
+      pin: '4'
+      inverted: ${co2_indicator_inverted}
+      source: co2
+      unit: 'ppm'
+      threshold: '1000'
+      maximum: '10000'
+      step: '50'
+  pm_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: pm
+      threshold_name: PM2.5
+      threshold_id: pm_indicator_threshold
+      label: PM2.5 Indicator
+      reset_active: ${g2_reset_active}
+      reset_flash: ${g2_reset_flash}
+      pin: '33'
+      inverted: ${pm_indicator_inverted}
+      source: pm25
+      unit: 'µg/m³'
+      threshold: '50'
+      maximum: '1000'
+      step: '1'
+  voc_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: voc
+      threshold_name: ${g2_voc_threshold_name}
+      threshold_id: ${g2_voc_indicator_threshold_id}
+      label: ${g2_voc_indicator_label}
+      reset_active: ${g2_reset_active}
+      reset_flash: ${g2_reset_flash}
+      pin: '32'
+      inverted: ${voc_indicator_inverted}
+      source: ${g2_voc_indicator_source}
+      unit: ${g2_voc_indicator_unit}
+      threshold: ${g2_voc_indicator_threshold}
+      maximum: ${g2_voc_indicator_maximum}
+      step: ${g2_voc_indicator_step}

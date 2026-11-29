@@ -1,0 +1,42 @@
+uart:
+  - id: co2_uart
+    rx_pin: GPIO16
+    tx_pin: GPIO17
+    baud_rate: 9600
+
+i2c:
+  - id: pm_bus
+    sda: GPIO23
+    scl: GPIO22
+    frequency: 100kHz
+    scan: false
+
+sensor:
+  - platform: adc
+    pin: GPIO34
+    attenuation: auto
+    name: Air Quality Voltage
+    id: air_quality_voltage
+    update_interval: 3s
+    accuracy_decimals: 3
+    on_value:
+      - sensor.template.publish:
+          id: voc_relative_score
+          state: !lambda |-
+            static daikin_air_core::RelativeVoc score;
+            return score.update(x, millis());
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1
+      - timeout: 15s
+  # A heuristic relative score, deliberately without a concentration unit/class.
+  # Uses the same filtered voltage and forwards its unavailable state.
+  - platform: template
+    name: VOC Relative Score
+    id: voc_relative_score
+    icon: mdi:air-filter
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: never

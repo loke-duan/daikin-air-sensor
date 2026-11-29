@@ -1,0 +1,22 @@
+# G1 model configuration; hardware and indicator differences remain model-specific.
+substitutions:
+  friendly_name: Daikin G1
+  model: bry88aa151k
+  co2_protocol: legacy_reserved
+  climate_bus: pm_bus
+  temperature_offset: '0.0'
+  humidity_offset: '0.0'
+  co2_indicator_inverted: 'false'
+  pm_indicator_inverted: 'false'
+  voc_indicator_inverted: 'false'
+packages:
+  common: !include common.yaml
+  sensors: !include sensors.yaml
+  hardware: !include hardware/g1.yaml
+  indicators: !include optional/g1-indicators.yaml
+  wifi_indicator: !include
+    file: optional/wifi-indicator.yaml
+    vars:
+      wifi_indicator_pin: GPIO25
+  provisioning: !include optional/g1-provisioning.yaml
+  stock: !include optional/stock-g1.yaml

@@ -1,0 +1,6 @@
+# G1 with PM2005; model configuration is maintained in one package.
+substitutions:
+  device_name: daikin-g1
+  pm_type: PM2005
+packages:
+  g1: !include ../packages/g1.yaml

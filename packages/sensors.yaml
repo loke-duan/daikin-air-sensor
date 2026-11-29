@@ -1,0 +1,55 @@
+sensor:
+  - platform: daikin_cm1106
+    id: co2_module
+    uart_id: co2_uart
+    protocol: ${co2_protocol}
+    update_interval: 5s
+    warmup_time: 180s
+    stale_after: 30s
+    co2:
+      name: Carbon Dioxide
+      id: co2
+    status_byte:
+      name: CO2 Raw DF3
+      filters:
+        - timeout: 30s
+  - platform: daikin_pm
+    id: pm_module
+    i2c_id: pm_bus
+    type: ${pm_type}
+    update_interval: 1s
+    warmup_time: 36s
+    stale_after: 120s
+    pm_2_5:
+      name: PM2.5
+      id: pm25
+    pm_10_0:
+      name: PM10
+      id: pm10
+  - platform: hdc1080
+    id: hdc1080_hdc1080component_id
+    i2c_id: ${climate_bus}
+    address: 0x40
+    update_interval: 15s
+    temperature:
+      name: Temperature
+      id: temperature
+      filters:
+        - offset: ${temperature_offset}
+        - timeout: 45s
+    humidity:
+      name: Humidity
+      id: humidity
+      filters:
+        - offset: ${humidity_offset}
+        - clamp:
+            min_value: 0
+            max_value: 100
+        - timeout: 45s
+
+# This is firmware sample validity, not the module's undocumented DF3 flag.
+binary_sensor:
+  - platform: template
+    name: CO2 Reading Valid
+    entity_category: diagnostic
+    lambda: return std::isfinite(id(co2).state);

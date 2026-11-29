@@ -1,0 +1,41 @@
+# Opt in only from G1 and G2-PM2105. PM2005 variant keeps its resolved config.
+sensor:
+  - id: !extend co2_module
+    co2:
+      filters:
+        - lambda: |-
+            if (!std::isfinite(x) || !std::isfinite(id(temperature).state)) return NAN;
+            const float value = daikin_air_core::stock::co2(x, ${stock_temperature_source},
+              daikin_air_core::stock::Model::${stock_model});
+            if (!std::isfinite(value)) return {};
+            return value;
+        - timeout: 30s
+  - id: !extend pm_module
+    pm_2_5:
+      filters:
+        - lambda: |-
+            if (!std::isfinite(x) || !std::isfinite(id(temperature).state)) return NAN;
+            const float value = daikin_air_core::stock::pm25(x, ${stock_temperature_source},
+              daikin_air_core::stock::Model::${stock_model});
+            if (!std::isfinite(value)) return {};
+            return value;
+        - timeout: 120s
+  - id: !extend hdc1080_hdc1080component_id
+    temperature:
+      filters:
+        - lambda: |-
+            if (!std::isfinite(x)) return NAN;
+            const float value = daikin_air_core::stock::temperature(x,
+              daikin_air_core::stock::Model::${stock_model});
+            if (!std::isfinite(value)) return {};
+            return value;
+        - timeout: 45s
+    humidity:
+      filters:
+        - lambda: |-
+            if (!std::isfinite(x) || !std::isfinite(id(temperature).state)) return NAN;
+            const float value = daikin_air_core::stock::humidity(x, id(temperature).state,
+              daikin_air_core::stock::Model::${stock_model});
+            if (!std::isfinite(value)) return {};
+            return value;
+        - timeout: 45s

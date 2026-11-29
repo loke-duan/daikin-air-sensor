@@ -1,0 +1,50 @@
+# G1 owner verified GPIO5/33/32 active HIGH; VOC indicator follows the stock grade.
+packages:
+  co2_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: co2
+      threshold_name: CO2
+      threshold_id: co2_indicator_threshold
+      label: CO2 Indicator
+      reset_active: "id(wifi_reset_control).active()"
+      reset_flash: "id(wifi_reset_control).flash_on()"
+      pin: '5'
+      inverted: ${co2_indicator_inverted}
+      source: co2
+      unit: 'ppm'
+      threshold: '1000'
+      maximum: '10000'
+      step: '50'
+  pm_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: pm
+      threshold_name: PM2.5
+      threshold_id: pm_indicator_threshold
+      label: PM2.5 Indicator
+      reset_active: "id(wifi_reset_control).active()"
+      reset_flash: "id(wifi_reset_control).flash_on()"
+      pin: '33'
+      inverted: ${pm_indicator_inverted}
+      source: pm25
+      unit: 'µg/m³'
+      threshold: '50'
+      maximum: '1000'
+      step: '1'
+  voc_indicator: !include
+    file: indicator-switch-channel.yaml
+    vars:
+      channel: voc
+      threshold_name: VOC Level
+      threshold_id: voc_stock_level_indicator_threshold
+      label: VOC Level Indicator
+      reset_active: "id(wifi_reset_control).active()"
+      reset_flash: "id(wifi_reset_control).flash_on()"
+      pin: '32'
+      inverted: ${voc_indicator_inverted}
+      source: voc_stock_level
+      unit: ''
+      threshold: '2'
+      maximum: '4'
+      step: '1'

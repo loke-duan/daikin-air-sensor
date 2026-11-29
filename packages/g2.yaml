@@ -1,0 +1,24 @@
+# Shared G2 configuration. Variants select only device identity and PM module.
+# GPIO4/25/32/33 active HIGH; GPIO34 button active LOW.
+substitutions:
+  friendly_name: Daikin G2
+  model: bry88ab151k
+  co2_protocol: legacy_reserved
+  climate_bus: climate_bus
+  temperature_offset: '0.0'
+  humidity_offset: '0.0'
+  co2_indicator_inverted: 'false'
+  pm_indicator_inverted: 'false'
+  voc_indicator_inverted: 'false'
+  g2_reset_active: 'id(wifi_reset_control).active()'
+  g2_reset_flash: 'id(wifi_reset_control).flash_on()'
+packages:
+  common: !include common.yaml
+  sensors: !include sensors.yaml
+  hardware: !include hardware/g2.yaml
+  provisioning: !include optional/g2-provisioning.yaml
+  indicators: !include optional/g2-indicators.yaml
+  wifi_indicator: !include
+    file: optional/wifi-indicator.yaml
+    vars:
+      wifi_indicator_pin: GPIO25

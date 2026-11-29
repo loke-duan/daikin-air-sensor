@@ -1,0 +1,14 @@
+# Shared debounce and initial-state callback for the five-second hold detector.
+binary_sensor:
+  - platform: gpio
+    id: ${reset_button_id}
+    internal: true
+    # Arm the hold detector from the debounced boot release, not the first tap.
+    trigger_on_initial_state: true
+    pin:
+      number: ${reset_button_pin}
+      mode: INPUT
+    filters:
+      - delayed_on_off: 30ms
+    on_state:
+      - lambda: id(wifi_reset_control).observe_button_level(x);

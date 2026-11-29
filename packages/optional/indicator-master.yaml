@@ -1,0 +1,7 @@
+switch:
+  - platform: template
+    id: air_quality_indicators
+    name: Air Quality Indicators
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_OFF

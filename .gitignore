@@ -1,0 +1,6 @@
+.local/
+.venv/
+.esphome/
+__pycache__/
+*.py[cod]
+.pytest_cache/

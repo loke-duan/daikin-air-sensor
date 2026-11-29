@@ -1,0 +1,7 @@
+# G2 with PM2105; shares all other configuration with the PM2005 variant.
+substitutions:
+  device_name: daikin-g2-pm2105
+  pm_type: PM2105
+packages:
+  g2: !include ../packages/g2.yaml
+  stock: !include ../packages/optional/stock-g2-pm2105.yaml

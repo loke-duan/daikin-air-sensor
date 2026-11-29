@@ -1,0 +1,35 @@
+substitutions:
+  stock_model: G2_PM2105
+  g2_voc_indicator_label: TVOC Stock Indicator
+  g2_voc_threshold_name: TVOC Stock
+  g2_voc_indicator_source: tvoc_stock_estimate
+  g2_voc_indicator_unit: mg/m³
+  g2_voc_indicator_threshold_id: tvoc_stock_estimate_indicator_threshold
+  # Approximately the stock display curve at the previous 300 ppb default.
+  g2_voc_indicator_threshold: '0.58'
+  g2_voc_indicator_maximum: '2.0'
+  g2_voc_indicator_step: '0.01'
+  stock_temperature_source: id(temperature).state
+packages:
+  corrections: !include stock-corrections.yaml
+sensor:
+  - id: !extend sgp30_sgp30component_id
+    tvoc:
+      on_raw_value:
+        - sensor.template.publish:
+            id: tvoc_stock_estimate
+            state: !lambda |-
+              static daikin_air_core::stock::TvocDisplay display;
+              return display.update(x, millis());
+  # Preserve native TVOC ppb; the indicator follows the stock estimate. This separate entity uses the
+  # original display curve, not a universal mass conversion for VOC mixtures.
+  - platform: template
+    name: TVOC Stock
+    id: tvoc_stock_estimate
+    unit_of_measurement: mg/m³
+    state_class: measurement
+    icon: mdi:air-filter
+    accuracy_decimals: 2
+    update_interval: never
+    filters:
+      - timeout: 5s

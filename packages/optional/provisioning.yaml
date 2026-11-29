@@ -1,0 +1,19 @@
+# Shared named-network policy, AP setup page and Wi-Fi-only reset controller.
+# Do not provide empty/static STA candidates or enable proactive roaming.
+wifi:
+  post_connect_roaming: false
+  ap:
+    ap_timeout: 30s
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+    components: [daikin_wifi_reset, daikin_setup_info]
+
+daikin_setup_info:
+
+# Reset only Wi-Fi credentials; retain API/OTA and sensor/indicator settings.
+daikin_wifi_reset:
+  id: wifi_reset_control
+  button_pressed_level: false
