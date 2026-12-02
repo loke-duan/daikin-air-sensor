@@ -173,6 +173,10 @@ devices/.local/build/daikin-[device_name]/build/daikin-*.firmware.*.ota.bin
 
 以上分别包含本项目直接参考的资料及上游引用的成果。相关代码与资料的版权及许可仍归各自权利人所有。
 
+## 购买链接
+
+如果不想自己动手刷机，也可购买我已经刷好的机器。闲鱼搜索[不知道这是用来干嘛的](https://m.tb.cn/h.jq2oS54)即可找到我。
+
 ## 许可证
 
 本项目原创代码、配置、脚本与文档采用 **GNU General Public License v3.0 only（SPDX: `GPL-3.0-only`）**，完整条款见 [LICENSE](LICENSE)。
